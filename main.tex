@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\U}{\mathcal{U}}
+
+\title{Infinite-degree vertices in superlinear preferential attachment with several parents}
+\author{Yitzchak Shmalo\\
+Einstein Institute of Mathematics, The Hebrew University of Jerusalem\\
+Givat Ram, Jerusalem, Israel}
+\date{}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+In a preferential attachment graph each new vertex sends $m\ge1$ edges to existing vertices, one after another, and a
+vertex of in-degree $j$ and fitness $w$ is chosen with probability proportional to $(j+m)^p+w$ (additive fitness) or
+$w(j+m)^p$ (multiplicative fitness), where $p>1$ and the fitnesses are independent and identically distributed. We show
+that almost surely exactly one vertex has infinite in-degree when $\E W^{1/p}<\infty$ in the additive case and when
+$\E W^{1/(p-1)}<\infty$ in the multiplicative case, and that otherwise every vertex has finite in-degree and the graph
+contains an infinite path. The threshold does not depend on $m$, and no lower bound on the fitness is assumed; for
+multiplicative fitness accumulating at zero the first statement is new also for trees. This answers, for the sequential
+attachment rule, a question of Lodewijks.
+\end{abstract}
+
+\noindent\textbf{Keywords:} preferential attachment, superlinear attachment, explosive branching processes, fitness.
+
+\noindent\textbf{MSC 2020:} 05C80, 60J80.
+
+\section{Introduction}
+
+Fix an integer $m\ge1$, an exponent $p>1$ and a probability law $\mu$ on $(0,\infty)$. Let
+\[
+ f(j,w)=(j+m)^p+w\qquad\text{or}\qquad f(j,w)=w\,(j+m)^p,\qquad j\in\{0,1,2,\dots\},\ w>0,
+\]
+the \emph{additive} and the \emph{multiplicative} rule. The graph starts from a single vertex $0$. Every vertex $v$
+carries a fitness $W_v$, and the fitnesses are independent with law $\mu$. For $n\ge1$ vertex $n$ arrives and places $m$
+edges one at a time: given everything so far, its next edge points to an existing vertex $v\in\{0,\dots,n-1\}$ with
+probability
+\[
+ \frac{f(d_v,W_v)}{\sum_{u=0}^{n-1}f(d_u,W_u)},
+\]
+where $d_v$ is the in-degree of $v$ at that moment, counting the edges of vertex $n$ already placed. Parallel edges are
+allowed. We call this the sequential rule. The other rule in use (see \cite{LO}), in which the $m$ targets are drawn
+independently from the weights at the arrival time, is not treated here. Every vertex receives edges only from younger vertices, so the
+in-degree of a fixed vertex is non-decreasing in time and has a limit in $\{0,1,\dots\}\cup\{\infty\}$.
+
+\paragraph{Earlier work.} For $m=1$ the graph is a tree. Oliveira and Spencer \cite{OS} determined the limiting tree of superlinear
+attachment without fitness for every $p>1$; in it one vertex has infinitely many children (a \emph{star}). For trees with fitness, Iyer and Lodewijks
+\cite[Theorem~3.4]{IL} give a condition for a star and a condition for an infinite path, and \cite[Theorem~3.16]{IL}
+makes the transition explicit for regularly varying fitness tails; Lodewijks \cite{Lod} weakens the conditions for a
+star. The results with fitness assume a minimal fitness: a $w^*$ with $f(j,w)\ge f(j,w^*)$ for all $j,w$ and
+$\sum_j1/f(j,w^*)<\infty$ \cite[condition $(w^*)$]{IL}. For the multiplicative rule this means that $W$ is bounded
+away from zero. Lodewijks asked how the transition changes when every vertex chooses $m\ge2$ parents
+\cite[Open Problem~8]{Aletti}. The results above concern trees. Write
+\[
+ r=\frac1{p-1}.
+\]
+
+\begin{theorem}\label{thm:main}
+Let $\kappa=\E W^{1/p}$ for the additive rule and $\kappa=\E W^{r}$ for the multiplicative rule.
+\begin{enumerate}[label=(\alph*)]
+\item If $\kappa<\infty$, then almost surely exactly one vertex has infinite in-degree.
+\item If $\kappa=\infty$, then almost surely every vertex has finite in-degree, and there are vertices
+$0=v_0<v_1<v_2<\cdots$ such that $v_{i+1}$ sends an edge to $v_i$ for every $i$.
+\end{enumerate}
+\end{theorem}
+
+The threshold is the same for every $m$. Nothing is assumed about $\mu$ beyond $\mu((0,\infty))=1$; in particular the
+multiplicative fitness may take values arbitrarily close to $0$ with positive probability.
+
+\begin{remark}
+For $m=1$ and fitness bounded away from zero the theorem is close to the results of \cite[Theorem~3.4]{IL}
+and \cite{Lod} recalled above; the
+moment conditions come from \Cref{lem:moments} below. For the multiplicative rule with $\operatorname{ess\,inf}W=0$
+condition $(w^*)$ fails, and part (a) is new also for trees. The difficulty is that a vertex of fitness $w$ that has received $n$ edges still needs time of order
+$n^{1-p}/w$ to receive all the others, and no bound of this kind holds uniformly in $w$. \Cref{sec:star} replaces the
+index $n$ by the index of the block of $\lceil w^{-r}\rceil$ consecutive edges that contains it, after which the
+required bound is uniform.
+\end{remark}
+
+The proof uses the continuous-time embedding introduced by Athreya and Karlin (see \cite[Remark~3.3]{IL}) and used for
+superlinear attachment by Oliveira and Spencer \cite{OS} and in \cite{IL,Lod}: each vertex rings at a sequence of exponential times, every ring
+is an edge, and the graph explodes at a finite time $T$. A vertex has infinite in-degree exactly when its own sequence of
+rings ends at $T$. Part (b) compares a fixed vertex with the many young vertices whose whole sequence of rings is short.
+Part (a) follows the record argument of Iyer and Lodewijks \cite[Section~4.1]{IL}: only finitely many vertices end their
+rings before all of their ancestors, and the one among them that ends first is the star.
+
+\section{The construction}\label{sec:construction}
+
+We write $\Prob$ for probability and $\E$ for expectation. Let $\U=\bigcup_{k\ge0}\N^k$ be the set of finite sequences of positive integers, with the empty sequence $\varnothing$ as
+the root; $uj$ is the sequence $u$ followed by $j$, and $u$ is an ancestor of $u'$ if it is a proper prefix of it. To
+every $u\in\U$ attach a \emph{schedule} $S(u)=(W_u,(E_i(u))_{i\ge0})$, where $W_u$ has law $\mu$, the $E_i(u)$ are
+standard exponential, and all these variables, over all $u$ and $i$, are independent. Put $\lambda_i(u)=f(i,W_u)$ and
+\[
+ P_j(u)=\sum_{i<j}\frac{E_i(u)}{\lambda_i(u)},\qquad R_j(u)=\sum_{i\ge j}\frac{E_i(u)}{\lambda_i(u)},\qquad
+ P(u)=P_j(u)+R_j(u).
+\]
+Since $\lambda_i(u)\ge\min(1,W_u)(i+m)^p$ and $p>1$, $\E[P(u)\mid W_u]<\infty$, so $P(u)<\infty$ almost surely. Define
+\[
+ B(\varnothing)=0,\qquad B(uj)=B(u)+P_j(u),\qquad F(u)=B(u)+P(u).
+\]
+A vertex at address $u$ is born at time $B(u)$, its $j$th ring is at time $B(u)+P_j(u)$, $j\ge1$, and it has no ring
+after $F(u)$.
+
+The graph process is read off as follows. At the start the only vertex is the root, at address $\varnothing$. At every
+moment the vertices present are finitely many addresses, and the next event is the earliest ring, after the present
+time, among their rings. Each ring is an edge into the ringing vertex. Number the rings $1,2,3,\dots$ in the order they
+occur. For $n\ge1$ the rings $(n-1)m+1,\dots,nm$ are the $m$ edges of vertex $n$; when ring $nm$ occurs and it is the
+$j$th ring of the vertex at address $u$, vertex $n$ is born at address $a_n=uj$, at time $B(uj)=B(u)+P_j(u)$, the time of
+that ring. We write $a_0=\varnothing$. Between rings the vertex $v$ with in-degree $d$ has its next ring after an
+exponential time of rate $\lambda_d(v)$, independent of the other vertices given the past, so the vertex that rings next
+is $v$ with probability proportional to $f(d_v,W_v)$. This is the model of the introduction; see \cite[Section~2]{IL}
+for the same embedding with $m=1$. In what follows a \emph{vertex} is an address $a_n$, and its in-degree is its number of
+rings. The set $\{a_n\}$ is closed under taking ancestors. Let $t_k$ be the time of ring $k$ and $T=\lim_k t_k$.
+
+\begin{lemma}\label{lem:explosion}
+Almost surely $T\le F(v)<\infty$ for every vertex $v$, and $v$ has infinite in-degree if and only if $F(v)=T$.
+\end{lemma}
+
+\begin{proof}
+Every ring of a vertex at a time before $T$ occurs in the process, since the rings are taken in time order and the ring
+times increase to $T$. If $F(v)<T$, all rings of $v$ would occur before $F(v)$, giving infinitely many rings in
+$[0,F(v)]$, which is impossible since the ring times have no accumulation point before $T$. So $T\le F(v)$. If $F(v)=T$,
+the rings of $v$ are at the times $B(v)+P_j(v)<T$, and all of them occur. If $F(v)>T$, then $B(v)+P_j(v)>T$ for some
+$j$, and $v$ rings fewer than $j$ times.
+\end{proof}
+
+\begin{lemma}\label{lem:fresh}
+The schedules $S(a_0),S(a_1),S(a_2),\dots$ are independent and have the common law of $S(\varnothing)$. For every $n$
+the schedule $S(a_n)$ is independent of $a_1,\dots,a_n$ and $S(a_0),\dots,S(a_{n-1})$, and the birth time $B(a_n)$ is a
+function of the latter.
+\end{lemma}
+
+\begin{proof}
+The process up to ring $nm$ uses only the rings of the vertices $a_0,\dots,a_{n-1}$. Hence, for distinct addresses
+$b_0=\varnothing,b_1,\dots,b_n$, the event $\{a_1=b_1,\dots,a_n=b_n\}$ and the restriction of $B(a_n)$ to it are
+measurable with respect to $S(b_0),\dots,S(b_{n-1})$, which are independent of $S(b_n)$. Summing over the countably many
+choices of $(b_1,\dots,b_n)$ gives the second statement, and the first follows by induction on $n$.
+\end{proof}
+
+\begin{lemma}\label{lem:inf}
+Almost surely $\inf_{n\ge0}F(a_n)=T$.
+\end{lemma}
+
+\begin{proof}
+The birth times $B(a_n)=t_{nm}$ are smaller than $T$. Fix $h>0$. Given $W_u=w$, choose $N$ with
+$\E[R_N(u)\mid W_u=w]<h/4$; then $P(u)<h$ on the event $\{P_N(u)<h/2\}\cap\{R_N(u)<h/2\}$, whose conditional probability
+is positive since the two events are independent given $W_u$ and the second has probability at least $1/2$ by Markov's
+inequality. Hence $\Prob(P(u)<h)>0$. By \Cref{lem:fresh} the variables $P(a_n)$ are independent with this law, so
+$P(a_n)<h$ for infinitely many $n$, and then $F(a_n)<T+h$. Together with \Cref{lem:explosion} this gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:distinct}
+Almost surely $F(u)\ne F(u')$ for all distinct $u,u'\in\U$.
+\end{lemma}
+
+\begin{proof}
+For distinct $u,u'$ we may assume that $u'$ is not a descendant of $u$. Then $F(u')$ does not involve $S(u)$, while
+$F(u)=E_0(u)/\lambda_0(u)+X$ with $X$ independent of $E_0(u)$ given $W_u$. Since $E_0(u)$ has a density,
+$\Prob(F(u)=F(u'))=0$. There are countably many pairs.
+\end{proof}
+
+\section{Moments of the lifetime}
+
+Let $P$ denote a random variable with the law of $P(\varnothing)$ and $W$ its fitness. For an integer $h\ge1$, let
+$\Gamma_h$ be a sum of $h$ independent standard exponentials; then $\E\Gamma_h^{-r}=\Gamma(h-r)/\Gamma(h)$ for $h>r$, and by
+Stirling's formula $\Gamma(h-r)/\Gamma(h)\le C_rh^{-r}$ for all integers $h>r$. Constants $C$ below depend only on $p$ and
+$m$ unless stated otherwise. Since $m\ge1$, for every integer $N\ge1$
+\begin{equation}\label{eq:tailsum}
+ \sum_{i\ge N}\frac1{(i+m)^p}\le\int_{N-1}^\infty\frac{dx}{(x+m)^p}\le\frac{N^{1-p}}{p-1}.
+\end{equation}
+
+\begin{lemma}\label{lem:moments}
+\begin{enumerate}[label=(\alph*)]
+\item For the multiplicative rule $P=Y/W$, where $Y=\sum_{i\ge0}E_i/(i+m)^p$ is independent of $W$ and
+$0<\E Y^{-r}<\infty$. Hence $\E P^{-r}=\E W^r\,\E Y^{-r}$.
+\item For the additive rule there are $0<c_1\le c_2<\infty$ with
+$c_1(1+w)^{1/p}\le\E[P^{-r}\mid W=w]\le c_2(1+w)^{1/p}$ for all $w>0$.
+\end{enumerate}
+In both cases $\E P^{-r}<\infty$ if and only if $\kappa<\infty$.
+\end{lemma}
+
+\begin{proof}
+(a) The identity $P=Y/W$ is the definition. For an integer $M>r$, $Y\ge\Gamma_M/(M-1+m)^p$ with $\Gamma_M=E_0+\dots+E_{M-1}$,
+so $\E Y^{-r}<\infty$.
+
+(b) Upper bound. Let $h=\lceil(1+w)^{1/p}\rceil+\lceil r\rceil+1$. For $i<h$,
+$i+m\le h-1+m\le(r+m+3)(1+w)^{1/p}$, so $\lambda_i\le C(1+w)$ with $C=(r+m+3)^p+1$. Hence
+$P\ge\Gamma_h/(C(1+w))$ with $\Gamma_h=E_0+\dots+E_{h-1}$, and since $h>r$,
+\[
+ \E[P^{-r}\mid W=w]\le C^r(1+w)^r\,C_rh^{-r}\le C'(1+w)^{r-r/p}=C'(1+w)^{1/p},
+\]
+because $r(1-1/p)=r(p-1)/p=1/p$. Lower bound. By Jensen's inequality $\E[P^{-r}\mid w]\ge(\E[P\mid w])^{-r}$. For
+$w\ge1$, splitting the sum at $s=\lceil w^{1/p}\rceil$ and using \eqref{eq:tailsum},
+\[
+ \E[P\mid w]=\sum_{i\ge0}\frac1{(i+m)^p+w}\le\frac{s}{w}+\sum_{i\ge s}\frac1{(i+m)^p}
+ \le\frac{w^{1/p}+1}{w}+\frac{w^{(1-p)/p}}{p-1}\le Cw^{(1-p)/p},
+\]
+and for $w<1$, $\E[P\mid w]\le\sum_i(i+m)^{-p}\le C$. So $\E[P\mid w]\le C(1+w)^{(1-p)/p}$ and
+$\E[P^{-r}\mid w]\ge C^{-r}(1+w)^{1/p}$.
+
+The last statement follows from (a), and from (b) since $\E[(1+W)^{1/p}]<\infty$ if and only if $\E W^{1/p}<\infty$.
+\end{proof}
+
+\section{Infinite moment: every in-degree is finite}
+
+\begin{proof}[Proof of \Cref{thm:main}(b)]
+By \Cref{lem:moments}, $\E P^{-r}=\infty$. Fix a label $k\ge0$ and write $v=a_k$. Let $C_v=1+W_v$ for the additive rule
+and $C_v=W_v$ for the multiplicative rule, so that $\lambda_i(v)\le C_v(i+m)^p$ for all $i$. For $n>k$, at the birth time
+$B(a_n)=t_{nm}$ exactly $nm$ edges have been placed, so the in-degree $d$ of $v$ is at most $nm$, and its next ring has
+not occurred: $B(a_n)<B(v)+P_{d+1}(v)\le B(v)+P_{2mn}(v)$. Hence
+\[
+ F(v)-B(a_n)>R_{2mn}(v)\ge\frac{1}{C_v(5mn)^p}\sum_{i=2mn}^{4mn}E_i(v)\ge c_vn^{1-p}
+\]
+for all large $n$, with $c_v=m/(C_v(5m)^p)>0$, since $\sum_{i=2mn}^{4mn}E_i(v)\ge mn$ for all large $n$ by the strong law
+of large numbers.
+
+By \Cref{lem:fresh}, conditionally on $S(v)$ the variables $P(a_n)$, $n>k$, are independent with the law of $P$. For
+$c>0$ put $X=(c/P)^r$. Then $\Prob(P<cn^{1-p})=\Prob(X>n)$ and $\sum_{n\ge1}\Prob(X>n)\ge\E X-1=\infty$. By the second
+Borel--Cantelli lemma, almost surely, simultaneously for all rational $c>0$, $P(a_n)<cn^{1-p}$ for infinitely many $n$.
+Taking a rational $c<c_v$ and such a large $n$,
+\[
+ T\le F(a_n)=B(a_n)+P(a_n)<B(a_n)+c_vn^{1-p}<F(v).
+\]
+By \Cref{lem:explosion}, $v$ has finite in-degree. Taking the countable intersection over $k$, every vertex has finite
+in-degree almost surely.
+
+For the path, call $u$ the parent of $uj$. The parent of vertex $n$ is the target of its last edge, so the vertices form
+a rooted tree in which every vertex has finitely many children (each child sends an edge to it). This tree is infinite,
+so by K\"onig's lemma it contains an infinite path from the root, and consecutive vertices on it are joined by an edge
+from the younger to the older.
+\end{proof}
+
+\section{Finite moment: the star}\label{sec:star}
+
+Assume $\kappa<\infty$, so that $\E P^{-r}<\infty$ by \Cref{lem:moments}. For the additive rule let $g(w)=1$, and for the
+multiplicative rule let
+\[
+ g(w)=\max\bigl(1,\lceil w^{-r}\rceil\bigr).
+\]
+For $u\in\U$ and $j\ge1$, the \emph{group} of the index $j$ at $u$ is $\gamma_u(j)=\lceil j/g(W_u)\rceil$; group $n$
+consists of the $g(W_u)$ indices $(n-1)g(W_u)<j\le ng(W_u)$. Put $\ell(w)=1$ for the additive rule and $\ell(w)=w$ for
+the multiplicative rule, so that $\lambda_i(u)\ge\ell(W_u)(i+m)^p$.
+Fix $c>0$ with $c\,2^{p-1}/(p-1)\le1/2$ and put $z_n=cn^{p-1}$.
+
+\begin{lemma}\label{lem:tail}
+For every $n\ge2$ and $w>0$, with $N=(n-1)g(w)$,
+\[
+ \E\bigl[e^{z_nR_N(u)}\bigm| W_u=w\bigr]\le e.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x_i=z_n/\lambda_i(u)$ for $i\ge N$. If $\ell(w)\ge1$ (the additive rule, or $w\ge1$, where $g(w)=1$ and $N=n-1$),
+then by \eqref{eq:tailsum} $\sum_{i\ge N}x_i\le cn^{p-1}(n-1)^{1-p}/(p-1)\le c\,2^{p-1}/(p-1)$. If $w<1$ in the
+multiplicative case, then $g(w)^{p-1}\ge w^{-r(p-1)}=1/w$, so $N^{1-p}\le(n-1)^{1-p}w$ and again
+$\sum_{i\ge N}x_i\le(cn^{p-1}/w)(n-1)^{1-p}w/(p-1)\le c\,2^{p-1}/(p-1)$. In both cases every $x_i\le1/2$ and
+$\sum_ix_i\le1/2$, so, using $-\log(1-x)\le2x$ for $0\le x\le1/2$,
+\[
+ \E\bigl[e^{z_nR_N(u)}\bigm| W_u=w\bigr]=\prod_{i\ge N}\frac1{1-x_i}\le e^{2\sum_ix_i}\le e.\qedhere
+\]
+\end{proof}
+
+For a schedule with fitness $W$ and exponentials $E_i$ (the law of $S(\varnothing)$) write $P_j=P_j(\varnothing)$ and
+define
+\[
+ D_n=\E\bigl[g(W)e^{-z_nP_n}\bigr],\qquad A_n=\E\sum_{j=1}^{ng(W)}e^{-z_nP_j},\qquad
+ Q_K(z)=\E\sum_{j=1}^{Kg(W)}e^{-zP_j}.
+\]
+Fix an integer $M>r$, $M\ge2$.
+
+\begin{lemma}\label{lem:sums}
+$\sum_{n\ge M}D_n<\infty$; $A_n\to0$ as $n\to\infty$; and $Q_K(z)\to0$ as $z\to\infty$ for every fixed $K$.
+\end{lemma}
+
+\begin{proof}
+On the event $\{\ell(W)\ge1\}$ we have $g(W)=1$. Since $P=P_n+R_n$ with $P_n$ and $R_n$ independent given $W$, Jensen's
+inequality gives $\E[e^{-z_nP}\mid W]\ge\E[e^{-z_nP_n}\mid W]\exp(-z_n\E[R_n\mid W])$, and by \eqref{eq:tailsum}
+$z_n\E[R_n\mid W]\le c/((p-1)\ell(W))\le1/2$. Since $n\mapsto e^{-z_nx}$ is decreasing,
+$\sum_{n\ge1}e^{-z_nx}\le\int_0^\infty e^{-cy^{p-1}x}\,dy=\Gamma(1+r)(cx)^{-r}$. Therefore
+\[
+ \sum_{n\ge1}\E\bigl[g(W)e^{-z_nP_n};\ell(W)\ge1\bigr]\le e^{1/2}\,\Gamma(1+r)c^{-r}\,\E\bigl[P^{-r};\ell(W)\ge1\bigr]<\infty.
+\]
+For the additive rule this is all of $D_n$. In the multiplicative case, on $\{W<1\}$ and for $n\ge M$, using only the first
+$M$ waiting times and $\lambda_i\le W(M-1+m)^p$ for $i<M$,
+\[
+ \E[e^{-zP_n}\mid W]\le\prod_{i<M}\frac{\lambda_i}{\lambda_i+z}\le\Bigl(\frac{W(M-1+m)^p}{z}\Bigr)^M,
+\]
+and $g(W)\le2W^{-r}$, so $\E[g(W)e^{-z_nP_n};W<1]\le2(M-1+m)^{pM}c^{-M}n^{-M(p-1)}$, which is summable because $M(p-1)>1$. This
+proves the first claim.
+
+For the third claim let $\varphi_z(w)=\E[\sum_{j\le Kg(w)}e^{-zP_j}\mid W=w]$. For each $w$ this is a finite sum of terms
+tending to $0$ as $z\to\infty$, since $P_j>0$ for $j\ge1$. For $z\ge1$ it is bounded uniformly in $w$: by $K$ when
+$g(w)=1$, and for $w<1$ in the multiplicative case by $M+2Kw^{-r}(w(M-1+m)^p)^M\le M+2K(M-1+m)^{pM}$, bounding the terms
+$j<M$ by $1$ and the terms $j\ge M$ as above. Dominated convergence gives $Q_K(z)=\E\varphi_z(W)\to0$.
+
+For the second claim fix $K\ge M$ and $n>K$, and split the indices $j\le ng(W)$ by their group $l$. In a group
+$l\in(K,n]$ every index satisfies $j\ge l$, so $e^{-z_nP_j}\le e^{-z_lP_l}$, and the group has $g(W)$ indices; its
+contribution is at most $D_l$. Hence $A_n\le\sum_{l>K}D_l+Q_K(z_n)$, so $\limsup_nA_n\le\sum_{l>K}D_l$ for every $K\ge M$,
+and this tends to $0$ as $K\to\infty$.
+\end{proof}
+
+Now fix $K\ge M$ so large that $A_n\le1/2$ for all $n>K$. For $u=(j_1,\dots,j_k)\in\U$ write $u_l=(j_1,\dots,j_l)$ and
+call $n_l=\gamma_{u_{l-1}}(j_l)$, $1\le l\le k$, the group sequence of $u$. The address $u$ is \emph{moderate} if all
+$n_l\le K$. A vertex $v$ is a \emph{record} if $F(v)\le F(u)$ for every ancestor $u$ of $v$.
+
+\begin{lemma}\label{lem:moderate}
+Almost surely only finitely many vertices are moderate.
+\end{lemma}
+
+\begin{proof}
+For a moderate $u$ of length $h$, $B(u)=\sum_{l=1}^hP_{j_l}(u_{l-1})$. Choose $z$ with $Q_K(z)\le1/2$. For $t>0$, by
+Markov's inequality, the independence of the schedules along $u$, and summation over the at most $Kg(W_{u_{l-1}})$
+admissible values of each $j_l$,
+\[
+ \E\#\{u\text{ moderate}:|u|=h,\ B(u)\le t\}\le e^{zt}\,\E\sum_{u\text{ moderate},\,|u|=h}e^{-zB(u)}=e^{zt}Q_K(z)^h.
+\]
+Summing over $h$, the number of moderate addresses with $B(u)\le t$ has finite expectation for every $t$. Every vertex is
+born before $T<\infty$, so finitely many vertices are moderate.
+\end{proof}
+
+\begin{lemma}\label{lem:suffix}
+For $x\in\U$ let $N_x$ be the number of addresses $v=xy$, with $y=(j_1,\dots,j_k)$ nonempty and
+$\gamma_x(j_1)>K$, such that $F(v)\le F(u)$ for every $u$ with $x\preceq u\prec v$ (where $\preceq$ means ancestor or
+equal). Then $\E[N_x\mid W_x]\le e\,g(W_x)\prod_{n>K}(1+2eD_n)<\infty$ almost surely.
+\end{lemma}
+
+\begin{proof}
+Write $u_0=x$ and $u_l=xj_1\cdots j_l$, and let $n_l=\gamma_{u_{l-1}}(j_l)$. Let $1=i_1<i_2<\dots<i_S$ be the positions
+of the strict running maxima of $(n_l)$, put $N_s=n_{i_s}$, so that $K<N_1<\dots<N_S$, and put $i_{S+1}=k+1$. Block $s$
+consists of the positions $i_s\le l<i_{s+1}$, where $n_l\le N_s$. This is the splitting of a word into
+$a_1$-conservative pieces in \cite[Section~4.1]{IL}, applied to the group sequence instead of the word itself.
+
+Fix $s$ and use $F(v)\le F(u_{i_s-1})$. Since $B(v)-B(u_{i_s-1})=\sum_{l=i_s-1}^{k-1}P_{j_{l+1}}(u_l)$ and
+$P(u)-P_j(u)=R_j(u)$, this reads
+\[
+ \sum_{l=i_s}^{k-1}P_{j_{l+1}}(u_l)+P(v)\le R_{j_{i_s}}(u_{i_s-1}).
+\]
+On the right, $j_{i_s}$ is in group $N_s$, so $j_{i_s}>(N_s-1)g(W_{u_{i_s-1}})$, and therefore
+\[
+ R_{j_{i_s}}(u_{i_s-1})\le R_{(N_s-1)g(W_{u_{i_s-1}})}(u_{i_s-1}).
+\]
+On the left keep the terms $l=i_s,\dots,i_{s+1}-2$ and bound the rest from below by $P_{N_s}(u_{i_{s+1}-1})$. If $s<S$,
+the term $l=i_{s+1}-1$ has an index in group $N_{s+1}>N_s$, and such an index exceeds $N_sg\ge N_s$. If $s=S$, then
+$u_{i_{s+1}-1}=v$ and $P(v)\ge P_{N_S}(v)$. Hence
+\begin{equation}\label{eq:block}
+ \sum_{l=i_s}^{i_{s+1}-2}P_{j_{l+1}}(u_l)+P_{N_s}(u_{i_{s+1}-1})\le R_{(N_s-1)g(W_{u_{i_s-1}})}(u_{i_s-1}).
+\end{equation}
+Bound the indicator of \eqref{eq:block} by $\exp\bigl(z_{N_s}(\text{right side}-\text{left side})\bigr)$ and multiply over
+$s$. The product splits into factors, one for each $u_l$, that depend only on $S(u_l)$ and the next index $j_{l+1}$:
+\begin{itemize}[nosep]
+\item $u_0=x$: $\exp\bigl(z_{N_1}R_{(N_1-1)g(W_x)}(x)\bigr)$;
+\item $u_l$ with $i_s\le l\le i_{s+1}-2$: $\exp\bigl(-z_{N_s}P_{j_{l+1}}(u_l)\bigr)$;
+\item $u_l$ with $l=i_{s+1}-1$: $\exp\bigl(-z_{N_s}P_{N_s}(u_l)\bigr)$, times
+$\exp\bigl(z_{N_{s+1}}R_{(N_{s+1}-1)g(W_{u_l})}(u_l)\bigr)$ if $s<S$.
+\end{itemize}
+In the last case the two exponents use the waiting times of indices $i<N_s$ and $i\ge(N_{s+1}-1)g\ge N_s$, which are
+independent given $W_{u_l}$. Since the schedules of distinct addresses are independent with a common law, the expected
+sum over $y$ with prescribed $S$, $N_1<\dots<N_S$ and block lengths is the product, over the positions, of the expected
+sum of the corresponding factor over the admissible next index. By \Cref{lem:tail}, applicable because $N_s>K\ge1$:
+\begin{itemize}[nosep]
+\item $x$, summed over the $g(W_x)$ indices $j_1$ of group $N_1$, conditionally on $W_x$: at most $e\,g(W_x)$;
+\item an inner position of block $s$, summed over $j_{l+1}\le N_sg(W_{u_l})$: $A_{N_s}\le1/2$;
+\item the last position of block $s<S$, summed over the $g$ indices of group $N_{s+1}$: at most $e\,D_{N_s}$;
+\item the last position of block $S$: at most $\E e^{-z_{N_S}P_{N_S}}\le D_{N_S}$.
+\end{itemize}
+Summing over the number of inner positions of each block contributes a factor $\sum_{h\ge0}2^{-h}=2$ per block, so
+\[
+ \E[N_x\mid W_x]\le e\,g(W_x)\sum_{S\ge1}\ \sum_{K<N_1<\dots<N_S}\ \prod_{s=1}^S2eD_{N_s}
+ \le e\,g(W_x)\prod_{n>K}(1+2eD_n),
+\]
+which is finite by \Cref{lem:sums} since $K\ge M$.
+\end{proof}
+
+\begin{proposition}\label{prop:records}
+Almost surely there are finitely many records.
+\end{proposition}
+
+\begin{proof}
+By \Cref{lem:suffix}, almost surely $N_x<\infty$ for every $x\in\U$. Let $v$ be a record. If $v$ is not moderate, let $x$
+be its longest moderate ancestor (possibly the root); $x$ is a vertex, and $v$ is counted by $N_x$, because a record
+satisfies $F(v)\le F(u)$ for all its ancestors. So the number of records is at most the number of moderate vertices plus
+$\sum_xN_x$ over the moderate vertices $x$, which is finite by \Cref{lem:moderate}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}(a)]
+For a vertex $v$, the minimum of $F$ over $v$ and its ancestors (all of them vertices) is attained at a record, which is
+at most $F(v)$. By \Cref{prop:records} the infimum of $F$ over all vertices is therefore a minimum, attained at some
+record $\hat v$, and by \Cref{lem:inf} it equals $T$. By \Cref{lem:explosion}, $\hat v$ has infinite in-degree, and any vertex
+of infinite in-degree has $F=T=F(\hat v)$, so it is $\hat v$ by \Cref{lem:distinct}.
+\end{proof}
+
+\section*{Acknowledgments and funding}
+
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent
+memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results,
+coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain
+paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the Brain framework
+repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European
+Union's Horizon Europe research and innovation programme (grant agreement No.\ 101041711). It was also supported by the Simons
+Foundation (as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning), by Heights Labs, by
+Convex Nexus Capital, and by the Israel Science Foundation (grants 2258/19 and 4101/25).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a broader research project on proving open problems with AI systems.
+The proofs were developed with AI systems (OpenAI Codex and Anthropic Claude agents working under the author's
+direction), which also drafted the text. The question is due to Lodewijks \cite{Aletti}. The continuous-time embedding
+goes back to Athreya and Karlin (see \cite[Remark~3.3]{IL}), and the record argument for trees, including the splitting of a word at its running
+maxima, is due to Iyer and Lodewijks \cite[Section~4.1]{IL}. The author directed the work and is responsible for the
+content of the paper and for decisions concerning its dissemination.
+
+\section*{Data and code availability}
+
+No data or code were used. All proofs are in the paper.
+
+\begin{thebibliography}{9}
+
+\bibitem{Aletti}
+G.~Aletti, A.~Collevecchio, I.~Crimaldi, M.~Deijfen, S.~Dereich, A.~Ghiglietti, R.~van der Hofstad, M.~Holmes,
+D.~Kious, V.~Kleptsyn, B.~Lodewijks, P.~M\"orters and B.~Schapira, \emph{Open problems in stochastic reinforcement
+models}, MATRIX, 2023.
+\url{https://www.matrix-inst.org.au/wp_Matrix2016/wp-content/uploads/2023/Aletti.pdf}
+
+\bibitem{IL}
+T.~Iyer and B.~Lodewijks, \emph{On the structure of genealogical trees associated with explosive Crump--Mode--Jagers
+branching processes}, arXiv:2311.14664v1, 2023.
+
+\bibitem{Lod}
+B.~Lodewijks, \emph{A star is born: explosive Crump--Mode--Jagers branching processes}, J. Appl. Probab.\ 63 (2026),
+no.~3, 1244--1262, \doi{10.1017/jpr.2026.10078}; arXiv:2411.18749v2.
+
+\bibitem{LO}
+B.~Lodewijks and M.~Ortgiese, \emph{A phase transition for preferential attachment models with additive fitness},
+Electron. J. Probab.\ 25 (2020), 1--54, \doi{10.1214/20-EJP550}; arXiv:2002.12863v2.
+
+\bibitem{OS}
+R.~Oliveira and J.~Spencer, \emph{Connectivity transitions in networks with super-linear preferential attachment},
+Internet Math.\ 2 (2005), no.~2, 121--163, \doi{10.1080/15427951.2005.10129101}; arXiv:math/0510446.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24},
+\doi{10.5281/zenodo.24150837}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\end{document}
