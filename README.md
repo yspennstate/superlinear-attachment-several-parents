@@ -1,5 +1,7 @@
 # Infinite-degree vertices in superlinear preferential attachment with several parents
 
+Zenodo: [doi:10.5281/zenodo.24440323](https://doi.org/10.5281/zenodo.24440323) (all versions).
+
 Yitzchak Shmalo
 
 In a preferential attachment graph each new vertex sends m >= 1 edges to existing vertices, one after another, and a
