@@ -14,4 +14,4 @@ the sequential attachment rule, a question of Lodewijks.
 
 ## Contents
 
-- `main.tex`, `main.pdf`: the paper.
+- `main.tex`, [`main.pdf`](main.pdf): the paper.
